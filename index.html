@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PACHARA NOTICE — หนังสือบอกกล่าวทวงถามอย่างเป็นทางการ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Prompt', 'sans-serif'],
+            body: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0b192c',
+            slateDark: '#1e293b',
+            gold: '#d4af37',
+            crimson: '#b91c1c',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #0b192c;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Prompt', sans-serif;
+    }
+    .hazard-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #facc15,
+        #facc15 12px,
+        #111827 12px,
+        #111827 24px
+      );
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Top Trust & Safety Banner -->
+  <div class="bg-emerald-950/90 border-b border-emerald-500/40 px-4 py-2 text-center">
+    <div class="max-w-2xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm text-emerald-200 font-display">
+      <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+      <span>ลิงก์เอกสารอย่างเป็นทางการ (HTTPS ปลอดภัย • ไม่มีไวรัส • ไม่เก็บข้อมูลส่วนตัว)</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-navy/95 backdrop-blur border-b border-gold/30">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-300 via-gold to-amber-700 flex items-center justify-center text-navy font-display font-bold text-lg shrink-0 shadow">
+          PN
+        </div>
+        <div class="truncate">
+          <div class="font-display font-bold text-sm sm:text-base text-gold tracking-wide leading-tight">PACHARA NOTICE</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 leading-tight truncate">หนังสือบอกกล่าวทวงถามทางกฎหมาย</div>
+        </div>
+      </div>
+
+      <button onclick="openApiModal()" class="shrink-0 flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-gold/50 text-gold px-3 py-1.5 rounded-lg text-xs sm:text-sm font-display font-medium transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        <span>API / ส่ง SMS</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Recipient Switcher -->
+    <div class="bg-slate-900/90 p-1.5 rounded-2xl border border-slate-700/80 grid grid-cols-3 gap-1.5">
+      <button onclick="switchRecipient('somnuek')" id="tab-somnuek" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-display font-medium transition text-center">
+        นายสมนึก
+      </button>
+      <button onclick="switchRecipient('jakrapong')" id="tab-jakrapong" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-display font-medium transition text-center">
+        นายจักรพงษ์
+      </button>
+      <button onclick="switchRecipient('thanomjai')" id="tab-thanomjai" class="tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-display font-medium transition text-center">
+        คุณถนอมใจ
+      </button>
+    </div>
+
+    <!-- Hazard Legal Warning Card -->
+    <section class="rounded-2xl overflow-hidden shadow-2xl border border-red-500/40 bg-slate-900">
+      <div class="hazard-stripe h-3 w-full"></div>
+      <div class="p-5 space-y-3">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 bg-red-600/20 text-red-300 border border-red-500/50 text-xs font-display font-semibold px-2.5 py-1 rounded-full">
+            ● คำเตือนทางกฎหมาย • FINAL NOTICE
+          </span>
+          <span id="badge-date" class="text-xs text-slate-400 font-display">ออกหนังสือ: 22 ธ.ค. 2569</span>
+        </div>
+
+        <div>
+          <p class="text-xs text-gold font-display uppercase tracking-wider">เรียนผู้รับเอกสาร</p>
+          <h1 id="recipient-name" class="text-2xl sm:text-3xl font-display font-bold text-white mt-0.5 leading-snug">
+            นายสมนึก พรหมพันธ์
+          </h1>
+          <p id="recipient-role" class="text-sm text-slate-300 mt-1"></p>
+        </div>
+
+        <div id="warning-message" class="bg-red-950/50 border-l-4 border-red-500 p-3.5 rounded-r-xl text-sm sm:text-base text-slate-100 leading-relaxed">
+        </div>
+      </div>
+      <div class="hazard-stripe h-3 w-full"></div>
+    </section>
+
+    <!-- Dual Countdown Timers -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <!-- Timer 1: Dec 25, 2026 -->
+      <div class="glass-card rounded-2xl p-4 space-y-2 border-red-500/40">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-display font-semibold text-red-300">เส้นตายที่ 1 (ด่วน)</span>
+          <span class="text-[11px] bg-red-500/20 text-red-200 px-2 py-0.5 rounded font-display">25 ธ.ค. 2569</span>
+        </div>
+        <p class="text-sm font-display font-medium text-white">ติดต่อกลับ & ขนย้ายอาวุธปืนลูกซอง</p>
+        <div id="timer-dec25" class="grid grid-cols-4 gap-1.5 text-center pt-1"></div>
+        <p class="text-[11px] text-slate-300">หากพ้นกำหนด จะนำปืนส่งมอบ สภ.โคกโพธิ์</p>
+      </div>
+
+      <!-- Timer 2: Jan 4, 2027 -->
+      <div class="glass-card rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-display font-semibold text-gold">เส้นตายที่ 2 (ครบ 15 วัน)</span>
+          <span class="text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded font-display">4 ม.ค. 2570</span>
+        </div>
+        <p class="text-sm font-display font-medium text-white">ดำเนินการตาม Notice ครบทุกรายการ</p>
+        <div id="timer-jan4" class="grid grid-cols-4 gap-1.5 text-center pt-1"></div>
+        <p class="text-[11px] text-slate-300">พ้นกำหนด จะส่งฟ้องและยื่นเรื่องต่ออัยการ</p>
+      </div>
+    </section>
+
+    <!-- Action Checklist -->
+    <section class="glass-card rounded-2xl p-5 space-y-3">
+      <h2 class="font-display font-semibold text-base sm:text-lg text-gold flex items-center gap-2">
+        <span>📋</span> รายการที่ต้องดำเนินการ
+      </h2>
+      <ul id="action-list" class="space-y-2.5 text-sm sm:text-base text-slate-100"></ul>
+    </section>
+
+    <!-- Official Notice Document (Expandable) -->
+    <section class="bg-white text-slate-900 rounded-2xl shadow-xl overflow-hidden border border-gold/40">
+      <button onclick="toggleSection('notice-body', 'notice-arrow')" class="w-full px-5 py-4 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100 transition">
+        <div>
+          <div class="font-display font-bold text-navy text-base sm:text-lg">📄 เนื้อหาหนังสือบอกกล่าวทวงถาม (ฉบับเต็ม)</div>
+          <div class="text-xs text-slate-500 font-display mt-0.5">จัดส่งทางไปรษณีย์ลงทะเบียนตอบรับ • ผู้รับได้รับเมื่อ 18 ธ.ค. 2569</div>
+        </div>
+        <span id="notice-arrow" class="text-navy font-bold text-xl transition-transform">▼</span>
+      </button>
+      <div id="notice-body" class="p-5 border-t border-slate-200 text-sm sm:text-base leading-relaxed space-y-3">
+        <div class="text-center border-b border-slate-300 pb-3">
+          <div class="font-display font-bold text-lg text-navy">หนังสือบอกกล่าวทวงถาม (NOTICE)</div>
+          <div class="text-xs text-slate-600">ลงวันที่ 16 ธันวาคม 2569 • อ้างอิงรับเอกสารวันที่ 18 ธันวาคม 2569</div>
+        </div>
+        <p><strong>เรื่อง:</strong> ขอให้ส่งคืนเอกสารสิทธิที่ดิน เงินรายได้ค่ายางพารา ขนย้ายทรัพย์สินส่วนตัวและอาวุธปืน และยุติการรบกวนสิทธิครอบครอง</p>
+        <p><strong>ผู้ส่ง:</strong> นายพชร พรหมพันธ์ และ นางกัญญาณัฐ พรหมพันธ์ (ทายาทของนายสมศักดิ์ พรหมพันธ์) บ้านสวนนาใน เลขที่ 6/2 หมู่ที่ 3 ตำบลมะกรูด อำเภอโคกโพธิ์ จังหวัดปัตตานี 94120</p>
+        <p><strong>ผู้รับ:</strong> นายสมนึก พรหมพันธ์ (อาศัยอยู่ ณ ร้านก้าวทวี โดยนายจักรพงษ์ พรหมพันธ์ หมู่ที่ 8 ตำบลโคกม่วง อำเภอคลองหอยโข่ง จังหวัดสงขลา 90230)</p>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+          <p><strong>1. เอกสารสิทธิ น.ส.3 / น.ส.3 ก:</strong> ขอให้ดำเนินการจดทะเบียนโอนคืนสิทธิให้แก่ทายาทโดยชอบด้วยกฎหมายของนายสมศักดิ์ พรหมพันธ์</p>
+          <p><strong>2. เงินรายได้ค่ายางพารา:</strong> ขอให้ส่งมอบและชดใช้คืนเงินรายได้จากผลผลิตสวนยางพาราทั้งหมดอันเป็นทรัพย์มรดก</p>
+          <p><strong>3. การขนย้ายทรัพย์สินและอาวุธปืนลูกซอง:</strong> ขอให้ขนย้ายสิ่งของส่วนตัวและอาวุธปืนลูกซองออกจากบ้านเลขที่ 6/2 หมู่ที่ 3 ตำบลมะกรูด อำเภอโคกโพธิ์ จังหวัดปัตตานี ภายในวันที่ <strong>25 ธันวาคม 2569</strong> มิฉะนั้นจะนำอาวุธปืนส่งมอบไว้ที่สถานีตำรวจภูธรโคกโพธิ์</p>
+          <p><strong>4. การยุติการรบกวนสิทธิครอบครอง:</strong> ขอให้ยุติการเข้ามาเกี่ยวข้อง รบกวน หรือปิดกั้นสิทธิครอบครองทรัพย์มรดกของทายาทโดยทันที</p>
+        </div>
+        <p class="text-xs text-slate-600 pt-1">
+          * ระยะเวลา 15 วันนับตั้งแต่วันที่ 19 ธันวาคม 2569 (ไม่นับวันรับ 18 ธ.ค. 2569 ตาม ป.พ.พ. มาตรา 193/3) ครบกำหนดในวันเสาร์ที่ 2 มกราคม 2570 และเลื่อนวันสุดท้ายไปยังวันทำการถัดไปคือ <strong>วันจันทร์ที่ 4 มกราคม 2570</strong> (ตาม ป.พ.พ. มาตรา 193/8)
+        </p>
+      </div>
+    </section>
+
+    <!-- Statutory References (Expandable) -->
+    <section class="glass-card rounded-2xl overflow-hidden">
+      <button onclick="toggleSection('law-body', 'law-arrow')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-800/50 transition">
+        <div class="font-display font-semibold text-gold text-sm sm:text-base">⚖️ ฐานกฎหมายที่อ้างอิง</div>
+        <span id="law-arrow" class="text-gold font-bold transition-transform">▶</span>
+      </button>
+      <div id="law-body" class="hidden px-5 pb-5 border-t border-slate-700/70 pt-3 text-xs sm:text-sm text-slate-200 space-y-2 leading-relaxed">
+        <p>• <strong>ป.พ.พ. มาตรา 193/3 และ 193/8:</strong> การนับระยะเวลาเป็นวันและการเลื่อนวันครบกำหนดที่ตรงกับวันหยุดราชการ</p>
+        <p>• <strong>ป.พ.พ. มาตรา 797 และ 810:</strong> หน้าที่ของตัวแทนในการส่งมอบทรัพย์สินและเอกสารที่ได้รับไว้แทนตัวการ</p>
+        <p>• <strong>ป.พ.พ. มาตรา 1367:</strong> การได้มาซึ่งสิทธิครอบครองและการคุ้มครองผู้ครอบครองทำประโยชน์จริง</p>
+        <p>• <strong>ป.พ.พ. มาตรา 1629 และ 1630:</strong> ลำดับทายาทโดยธรรมและการตัดสิทธิทายาทลำดับถัดไปเมื่อมีทายาทลำดับที่ 1 และคู่สมรส</p>
+        <p>• <strong>ป.พ.พ. มาตรา 1562:</strong> การดำเนินคดีผ่านคู่สมรส/ผู้มีส่วนได้เสีย หรือพนักงานอัยการ</p>
+        <p>• <strong>ป.อ. มาตรา 352 และ 362:</strong> ความผิดฐานยักยอกทรัพย์มรดก และความผิดฐานบุกรุก</p>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 pt-2 pb-4 font-display">
+      ขอแสดงความนับถือ • นายพชร พรหมพันธ์ • 22 ธันวาคม 2569<br />
+      <span class="text-slate-500">PACHARA NOTICE Legal Portal</span>
+    </footer>
+  </main>
+
+  <!-- Sticky Bottom Call Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-navy/95 backdrop-blur border-t border-gold/40 px-4 py-2.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-2 gap-2.5">
+      <a href="tel:0958319947" class="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-400 text-navy font-display font-bold py-2.5 rounded-xl text-sm shadow hover:brightness-105 transition">
+        📞 โทร 095-831-9947
+      </a>
+      <a href="tel:0981839012" class="flex items-center justify-center gap-2 bg-slate-800 border border-gold/50 text-gold font-display font-bold py-2.5 rounded-xl text-sm hover:bg-slate-700 transition">
+        📞 โทร 098-183-9012
+      </a>
+    </div>
+  </div>
+
+  <!-- SMSMKT API Modal / Drawer -->
+  <div id="api-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-slate-900 border border-gold/40 w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-navy border-b border-slate-700 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-display font-bold text-gold text-base sm:text-lg">ตั้งค่า & ส่งผ่าน SMSMKT API</h3>
+          <p class="text-[11px] text-slate-300 font-display">Endpoint: <code class="text-amber-300">POST https://portal-otp.smsmkt.com/api/send-message</code></p>
+        </div>
+        <button onclick="closeApiModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Credentials -->
+        <div class="bg-slate-800/70 p-4 rounded-2xl border border-slate-700 space-y-3">
+          <div class="font-display font-semibold text-white">1. ข้อมูลเชื่อมต่อ SMSMKT.com</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">API Key (`api_key`)</label>
+              <input id="smsmkt-apikey" type="text" placeholder="กรอก api_key จาก SMSMKT" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Secret Key (`secret_key`)</label>
+              <div class="relative">
+                <input id="smsmkt-secretkey" type="password" placeholder="กรอก secret_key จาก SMSMKT" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-2 pr-12 text-xs text-white focus:outline-none focus:border-gold" />
+                <button type="button" onclick="toggleSecret()" class="absolute right-2 top-1.5 text-[11px] text-gold hover:underline">แสดง</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Sender Name (`sender`)</label>
+              <input id="smsmkt-sender" type="text" placeholder="เช่น SMSMKT หรือชื่อผู้ส่งที่อนุมัติ" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">ลิงก์เว็บไซต์หลัก (Base URL)</label>
+              <input id="portal-baseurl" type="text" value="https://pochara111-ctrl.github.io/Pacharanotice.portal/" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">CORS Proxy URL (ไม่บังคับ — ใส่เฉพาะกรณีเบราว์เซอร์บล็อก CORS)</label>
+            <input id="cors-proxy" type="text" placeholder="ปล่อยว่างไว้หากใช้ตรง หรือใส่ เช่น https://your-worker.workers.dev/?url=" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-2 pt-1">
+            <button onclick="saveApiConfig()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-display font-semibold px-4 py-1.5 rounded-lg text-xs transition">
+              💾 บันทึกการตั้งค่า
+            </button>
+            <span class="text-[11px] text-slate-400">ข้อมูลทั้งหมดถูกเก็บไว้ในเครื่องนี้เท่านั้น (localStorage)</span>
+          </div>
+        </div>
+
+        <!-- Recipients Send Panel -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="font-display font-semibold text-white">2. เลือกผู้รับและกดส่ง SMS</div>
+            <button onclick="sendAllSms()" class="bg-red-600 hover:bg-red-500 text-white font-display font-semibold px-3.5 py-1.5 rounded-lg text-xs shadow transition">
+              🚀 ส่งทั้งหมด 3 คน
+            </button>
+          </div>
+          <div id="sms-cards" class="space-y-3"></div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-semibold text-xs text-gold">ประวัติการส่ง (Activity Log)</span>
+            <button onclick="clearLogs()" class="text-[11px] text-slate-400 hover:text-red-300">ล้างประวัติ</button>
+          </div>
+          <div id="activity-log" class="text-[11px] text-slate-300 font-mono space-y-1 max-h-36 overflow-y-auto">
+            <div class="text-slate-500">ยังไม่มีรายการส่งในรอบนี้</div>
+          </div>
+        </div>
+
+        <div class="bg-amber-950/40 border border-amber-500/40 rounded-xl p-3 text-[11px] text-amber-200 leading-relaxed">
+          <strong>หมายเหตุเรื่อง CORS:</strong> เนื่องจากเป็นการเรียก SMSMKT API จากหน้าเว็บตรง ๆ หากเบราว์เซอร์แจ้งเตือน <em>Failed to fetch / CORS</em> ให้กดปุ่ม <strong>"คัดลอก cURL"</strong> ในการ์ดของผู้รับแต่ละคน แล้วนำไปวางรันใน Terminal (MacBook) ได้ทันที หรือใช้งานผ่านปุ่ม <strong>"เปิดแอป SMS"</strong> บนมือถือครับ
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden bg-emerald-600 text-white px-4 py-2 rounded-full text-xs font-display shadow-lg"></div>
+
+  <script>
+    const RECIPIENTS = {
+      somnuek: {
+        id: 'somnuek',
+        name: 'นายสมนึก พรหมพันธ์',
+        role: 'ผู้รับหนังสือบอกกล่าวทวงถามหลัก (อ้างอิงรับเอกสาร 18 ธ.ค. 2569)',
+        defaultPhone: '0897343436',
+        warning: 'ขอแจ้งเตือนให้ท่านติดต่อกลับภายในวันที่ 25 ธันวาคม 2569 เพื่อนัดหมายโอนคืนสิทธิในเอกสารสิทธิ น.ส.3 หรือ น.ส.3 ก และมารับขนย้ายอาวุธปืนลูกซองออกจากบ้านเลขที่ 6/2 หมู่ที่ 3 ตำบลมะกรูด อำเภอโคกโพธิ์ จังหวัดปัตตานี หากพ้นกำหนดจะนำปืนส่งมอบ สภ.โคกโพธิ์ และหากเพิกเฉยจนพ้นวันที่ 4 มกราคม 2570 จะดำเนินคดีจนถึงที่สุด',
+        actions: [
+          'ติดต่อกลับที่เบอร์ 095-831-9947 หรือ 098-183-9012 ภายใน 25 ธ.ค. 2569',
+          'มารับและขนย้ายอาวุธปืนลูกซองและสิ่งของส่วนตัวออกจากบ้าน 6/2 หมู่ 3 ภายใน 25 ธ.ค. 2569 (มิฉะนั้นจะนำส่ง สภ.โคกโพธิ์)',
+          'นัดหมายจดทะเบียนโอนคืนสิทธิในเอกสารสิทธิ น.ส.3 / น.ส.3 ก ให้แล้วเสร็จภายใน 4 ม.ค. 2570',
+          'ส่งคืนเงินรายได้ค่ายางพาราและยุติการรบกวนสิทธิครอบครองทรัพย์มรดก'
+        ]
+      },
+      jakrapong: {
+        id: 'jakrapong',
+        name: 'นายจักรพงษ์ พรหมพันธ์',
+        role: 'ผู้ที่พักอาศัยอยู่ร่วมกับนายสมนึก พรหมพันธ์ (ร้านก้าวทวี)',
+        defaultPhone: '',
+        warning: 'เนื่องจากท่านเป็นผู้พักอาศัย อยู่ใกล้ชิด และคอยรับส่งนายสมนึก พรหมพันธ์ ตลอดเวลา ขอแจ้งเตือนว่าหากมีพฤติการณ์ปิดกั้นการติดต่อ (บล็อกเบอร์/ไลน์) หรือขัดขวางการส่งมอบทรัพย์สินและเอกสารสิทธิอันเป็นทรัพย์มรดก อาจเข้าข่ายเป็นผู้ร่วมกระทำความผิดฐานเบียดบังทรัพย์มรดกและรับโทษทางกฎหมายในสถานเดียวกัน',
+        actions: [
+          'งดเว้นการปิดกั้นการติดต่อสื่อสาร (หมายเลขโทรศัพท์และไลน์) ระหว่างทายาทกับนายสมนึก',
+          'แจ้งให้นายสมนึกติดต่อกลับเบอร์ 095-831-9947 หรือ 098-183-9012 ภายใน 25 ธ.ค. 2569',
+          'ประสานงานให้นายสมนึกมารับอาวุธปืนลูกซองภายใน 25 ธ.ค. 2569 มิฉะนั้นจะนำส่ง สภ.โคกโพธิ์',
+          'แจ้งเตือนให้ปฏิบัติตาม Notice ทั้งหมดให้แล้วเสร็จภายใน 4 ม.ค. 2570 เพื่อหลีกเลี่ยงการถูกดำเนินคดีร่วมกัน'
+        ]
+      },
+      thanomjai: {
+        id: 'thanomjai',
+        name: 'คุณถนอมใจ',
+        role: 'ผู้ใกล้ชิดนายสมนึก พรหมพันธ์ และนายจักรพงษ์ พรหมพันธ์',
+        defaultPhone: '',
+        warning: 'ขอความอนุเคราะห์แจ้งข้อมูลเพื่อทราบ เนื่องจากท่านเป็นผู้ใกล้ชิดและคอยรับส่งนายสมนึก พรหมพันธ์ อยู่ตลอดเวลา จึงขอให้ช่วยแจ้งเตือนนายสมนึกให้ติดต่อกลับมาภายในวันที่ 25 ธันวาคม 2569 เพื่อเคลียร์เรื่องเอกสารสิทธิ น.ส.3 / น.ส.3 ก และอาวุธปืนลูกซอง ก่อนที่ทายาทจะนำเรื่องยื่นต่อพนักงานอัยการและดำเนินคดีกับผู้ที่เกี่ยวข้องทั้งหมด',
+        actions: [
+          'ช่วยแจ้งเตือนให้นายสมนึกติดต่อกลับที่เบอร์ 095-831-9947 หรือ 098-183-9012 ภายใน 25 ธ.ค. 2569',
+          'แจ้งเรื่องการรับอาวุธปืนลูกซองออกจากบ้านเลขที่ 6/2 หมู่ 3 ภายใน 25 ธ.ค. 2569 (มิฉะนั้นนำส่ง สภ.โคกโพธิ์)',
+          'แจ้งเตือนเรื่องเส้นตาย Notice วันจันทร์ที่ 4 ม.ค. 2570 เพื่อไม่ให้เกิดการฟ้องร้องคดีแพ่งและอาญา'
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'pachara_notice_smsmkt_v1';
+    let currentTo = 'somnuek';
+    let logs = [];
+
+    function loadConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveApiConfig() {
+      const cfg = loadConfig();
+      cfg.apiKey = document.getElementById('smsmkt-apikey').value.trim();
+      cfg.secretKey = document.getElementById('smsmkt-secretkey').value.trim();
+      cfg.sender = document.getElementById('smsmkt-sender').value.trim();
+      cfg.baseUrl = document.getElementById('portal-baseurl').value.trim() || 'https://pochara111-ctrl.github.io/Pacharanotice.portal/';
+      cfg.corsProxy = document.getElementById('cors-proxy').value.trim();
+      cfg.phones = cfg.phones || {};
+      ['somnuek', 'jakrapong', 'thanomjai'].forEach(id => {
+        const el = document.getElementById(`phone-${id}`);
+        if (el) cfg.phones[id] = el.value.trim();
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      renderSmsCards();
+      showToast('บันทึกการตั้งค่า SMSMKT API แล้ว');
+    }
+
+    function getPortalLink(id) {
+      const cfg = loadConfig();
+      let base = (document.getElementById('portal-baseurl')?.value || cfg.baseUrl || 'https://pochara111-ctrl.github.io/Pacharanotice.portal/').trim();
+      if (!base.endsWith('/')) base += '/';
+      return `${base}?to=${id}`;
+    }
+
+    function buildShortSms(id) {
+      const r = RECIPIENTS[id];
+      const link = getPortalLink(id);
+      return `เรียน ${r.name} ขอแจ้งเตือนสำคัญทางกฎหมาย กรุณากดอ่านรายละเอียดและกำหนดเวลาได้ที่ลิงก์ปลอดภัยนี้: ${link} (ลิงก์เอกสารจริง ปลอดภัย) ติดต่อกลับ 095-831-9947, 098-183-9012 นายพชร พรหมพันธ์ 22 ธ.ค. 2569`;
+    }
+
+    function switchRecipient(id) {
+      if (!RECIPIENTS[id]) id = 'somnuek';
+      currentTo = id;
+      const r = RECIPIENTS[id];
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('to', id);
+      window.history.replaceState({}, '', url);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-display font-medium transition text-center text-slate-300 hover:text-white';
+      });
+      const activeBtn = document.getElementById(`tab-${id}`);
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn py-2 px-1 rounded-xl text-xs sm:text-sm font-display font-bold transition text-center bg-gradient-to-r from-amber-500 to-yellow-400 text-navy shadow';
+      }
+
+      document.getElementById('recipient-name').textContent = r.name;
+      document.getElementById('recipient-role').textContent = r.role;
+      document.getElementById('warning-message').textContent = r.warning;
+
+      const listEl = document.getElementById('action-list');
+      listEl.innerHTML = r.actions.map((item, i) => `
+        <li class="flex items-start gap-2.5 bg-slate-900/60 p-3 rounded-xl border border-slate-700/60">
+          <span class="w-6 h-6 shrink-0 rounded-full bg-gold/20 border border-gold/50 text-gold text-xs font-display font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+    }
+
+    function updateCountdown(targetIso, elId) {
+      const el = document.getElementById(elId);
+      const now = new Date().getTime();
+      const target = new Date(targetIso).getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        el.innerHTML = `<div class="col-span-4 bg-red-600/30 border border-red-500 rounded-lg py-2 font-display font-bold text-red-200 text-sm">ครบกำหนดแล้ว</div>`;
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      const box = (val, label) => `
+        <div class="bg-navy/90 border border-slate-700 rounded-lg py-1.5">
+          <div class="font-display font-bold text-lg text-white leading-none">${String(val).padStart(2, '0')}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${label}</div>
+        </div>
+      `;
+      el.innerHTML = box(d, 'วัน') + box(h, 'ชม.') + box(m, 'นาที') + box(s, 'วิ');
+    }
+
+    function tickTimers() {
+      updateCountdown('2026-12-25T23:59:59+07:00', 'timer-dec25');
+      updateCountdown('2027-01-04T23:59:59+07:00', 'timer-jan4');
+    }
+
+    function toggleSection(bodyId, arrowId) {
+      const body = document.getElementById(bodyId);
+      const arrow = document.getElementById(arrowId);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      arrow.textContent = isHidden ? '▼' : '▶';
+    }
+
+    function openApiModal() {
+      const cfg = loadConfig();
+      document.getElementById('smsmkt-apikey').value = cfg.apiKey || '';
+      document.getElementById('smsmkt-secretkey').value = cfg.secretKey || '';
+      document.getElementById('smsmkt-sender').value = cfg.sender || '';
+      document.getElementById('portal-baseurl').value = cfg.baseUrl || 'https://pochara111-ctrl.github.io/Pacharanotice.portal/';
+      document.getElementById('cors-proxy').value = cfg.corsProxy || '';
+      renderSmsCards();
+      document.getElementById('api-modal').classList.remove('hidden');
+    }
+
+    function closeApiModal() {
+      document.getElementById('api-modal').classList.add('hidden');
+    }
+
+    function toggleSecret() {
+      const input = document.getElementById('smsmkt-secretkey');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function renderSmsCards() {
+      const cfg = loadConfig();
+      const phones = cfg.phones || {};
+      const container = document.getElementById('sms-cards');
+      container.innerHTML = Object.values(RECIPIENTS).map(r => {
+        const phoneVal = phones[r.id] !== undefined ? phones[r.id] : r.defaultPhone;
+        const msg = buildShortSms(r.id);
+        return `
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="font-display font-semibold text-gold text-sm">${r.name}</div>
+              <span id="status-${r.id}" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 font-display">พร้อมส่ง</span>
+            </div>
+            <input id="phone-${r.id}" type="tel" value="${phoneVal}" placeholder="กรอกเบอร์โทร 10 หลัก เช่น 0812345678" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-gold" />
+            <textarea id="msg-${r.id}" rows="3" class="w-full bg-navy border border-slate-600 rounded-lg px-3 py-2 text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-gold">${msg}</textarea>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="sendSingleSms('${r.id}')" class="bg-amber-500 hover:bg-amber-400 text-navy font-display font-bold px-3 py-1.5 rounded-lg text-xs transition">
+                ส่งผ่าน SMSMKT API
+              </button>
+              <button onclick="copyCurl('${r.id}')" class="bg-slate-700 hover:bg-slate-600 text-white font-display px-3 py-1.5 rounded-lg text-xs transition">
+                คัดลอก cURL
+              </button>
+              <a href="sms:${phoneVal}?body=${encodeURIComponent(msg)}" class="bg-emerald-700/80 hover:bg-emerald-600 text-white font-display px-3 py-1.5 rounded-lg text-xs transition">
+                เปิดแอป SMS
+              </a>
+              <button onclick="copyText('${getPortalLink(r.id)}', 'คัดลอกลิงก์ ${r.name} แล้ว')" class="bg-slate-900 border border-slate-600 hover:border-gold text-slate-200 font-display px-3 py-1.5 rounded-lg text-xs transition">
+                คัดลอกลิงก์
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addLog(text, type = 'info') {
+      const time = new Date().toLocaleTimeString('th-TH');
+      const color = type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-red-400' : 'text-amber-300';
+      logs.unshift(`<div class="${color}">[${time}] ${text}</div>`);
+      const el = document.getElementById('activity-log');
+      if (el) el.innerHTML = logs.join('');
+    }
+
+    function clearLogs() {
+      logs = [];
+      document.getElementById('activity-log').innerHTML = '<div class="text-slate-500">ยังไม่มีรายการส่งในรอบนี้</div>';
+    }
+
+    function setBadge(id, text, styleClass) {
+      const b = document.getElementById(`status-${id}`);
+      if (b) {
+        b.textContent = text;
+        b.className = `text-[11px] px-2 py-0.5 rounded-full font-display ${styleClass}`;
+      }
+    }
+
+    async function sendSingleSms(id) {
+      saveApiConfig();
+      const apiKey = document.getElementById('smsmkt-apikey').value.trim();
+      const secretKey = document.getElementById('smsmkt-secretkey').value.trim();
+      const sender = document.getElementById('smsmkt-sender').value.trim();
+      const proxy = document.getElementById('cors-proxy').value.trim();
+      const phone = document.getElementById(`phone-${id}`).value.trim().replace(/[^0-9]/g, '');
+      const message = document.getElementById(`msg-${id}`).value.trim();
+      const name = RECIPIENTS[id].name;
+
+      if (!apiKey || !secretKey) {
+        showToast('กรุณากรอก api_key และ secret_key ก่อนส่ง');
+        addLog(`${name}: ข้ามการส่ง (ยังไม่ได้กรอก api_key / secret_key)`, 'error');
+        return;
+      }
+      if (!phone || phone.length < 9) {
+        showToast(`กรุณากรอกเบอร์โทรของ ${name}`);
+        addLog(`${name}: เบอร์โทรไม่ถูกต้อง`, 'error');
+        return;
+      }
+
+      const rawEndpoint = 'https://portal-otp.smsmkt.com/api/send-message';
+      const targetUrl = proxy ? `${proxy}${encodeURIComponent(rawEndpoint)}` : rawEndpoint;
+
+      setBadge(id, 'กำลังส่ง...', 'bg-amber-500/30 text-amber-200');
+      addLog(`${name} (${phone}): กำลังส่งไปยัง SMSMKT API...`, 'info');
+
+      try {
+        const res = await fetch(targetUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'api_key': apiKey,
+            'secret_key': secretKey
+          },
+          body: JSON.stringify({
+            message: message,
+            phone: phone,
+            sender: sender || 'SMSMKT'
+          })
+        });
+
+        const data = await res.json();
+        if (data && data.code === '000') {
+          const tx = data.result?.transaction || '-';
+          const credit = data.result?.usedcredit ?? 1;
+          setBadge(id, 'ส่งสำเร็จ (000)', 'bg-emerald-500/30 text-emerald-300');
+          addLog(`${name}: สำเร็จ! transaction=${tx}, usedcredit=${credit}`, 'success');
+          showToast(`ส่ง SMS ถึง ${name} สำเร็จ`);
+        } else {
+          const detail = data?.edetail || data?.detail || JSON.stringify(data);
+          setBadge(id, `ผิดพลาด (${data?.code || res.status})`, 'bg-red-500/30 text-red-300');
+          addLog(`${name}: API ตอบกลับ ${detail}`, 'error');
+        }
+      } catch (err) {
+        setBadge(id, 'ติด CORS / Network', 'bg-red-500/30 text-red-300');
+        addLog(`${name}: ส่งไม่ผ่านจากเบราว์เซอร์ (${err.message}) — แนะนำกด "คัดลอก cURL" หรือ "เปิดแอป SMS"`, 'error');
+      }
+    }
+
+    async function sendAllSms() {
+      for (const id of ['somnuek', 'jakrapong', 'thanomjai']) {
+        const phone = document.getElementById(`phone-${id}`)?.value.trim();
+        if (phone) {
+          await sendSingleSms(id);
+        } else {
+          addLog(`${RECIPIENTS[id].name}: ข้าม (ไม่มีเบอร์โทร)`, 'info');
+        }
+      }
+    }
+
+    function copyCurl(id) {
+      const apiKey = document.getElementById('smsmkt-apikey').value.trim() || 'YOUR_API_KEY';
+      const secretKey = document.getElementById('smsmkt-secretkey').value.trim() || 'YOUR_SECRET_KEY';
+      const sender = document.getElementById('smsmkt-sender').value.trim() || 'SMSMKT';
+      const phone = document.getElementById(`phone-${id}`).value.trim().replace(/[^0-9]/g, '') || '08XXXXXXXX';
+      const message = document.getElementById(`msg-${id}`).value.trim().replace(/"/g, '\\"');
+
+      const curlCmd = `curl --location -g --request POST 'https://portal-otp.smsmkt.com/api/send-message' \\
+--header 'Content-Type: application/json' \\
+--header 'api_key: ${apiKey}' \\
+--header 'secret_key: ${secretKey}' \\
+--data-raw '{"message":"${message}","phone":"${phone}","sender":"${sender}"}'`;
+
+      copyText(curlCmd, `คัดลอก cURL ของ ${RECIPIENTS[id].name} แล้ว`);
+    }
+
+    function copyText(text, toastMsg) {
+      navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกเอง');
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    // Init
+    const params = new URLSearchParams(window.location.search);
+    switchRecipient(params.get('to') || 'somnuek');
+    tickTimers();
+    setInterval(tickTimers, 1000);
+  </script>
+</body>
+</html>
+
